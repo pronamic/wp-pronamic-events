@@ -8,12 +8,29 @@
 */
 class Pronamic_DateEvent implements Pronamic_DateEventInterface {
 	/**
+	 * Start date
+	 *
+	 * @var DateTime
+	 */
+	public $start;
+
+	/**
+	 * End date
+	 *
+	 * @var DateTime
+	 */
+	public $end;
+
+	/**
 	 * Constructs and intializes an date event
 	 *
-	 * @param DateTime $start
-	 * @param DateTime $end
+	 * The parameters have no type declaration, because implicitly nullable types are
+	 * deprecated since PHP 8.4 and explicit nullable types require PHP 7.1.
+	 *
+	 * @param DateTime|null $start
+	 * @param DateTime|null $end
 	 */
-	public function __construct( DateTime $start = null, DateTime $end = null ) {
+	public function __construct( $start = null, $end = null ) {
 		$this->start = ( null === $start ) ? new DateTime() : $start;
 		$this->end   = ( null === $end ) ? $this->start : $end;
 	}
