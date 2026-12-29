@@ -8,6 +8,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## 1.5.0
+
+- Fixed - Fixed PHP deprecation notices about the creation of dynamic properties.
+- Fixed - Fixed PHP deprecation notice about implicitly nullable parameters.
+- Fixed - Fixed event namespace in RSS feeds with multiple post types.
+- Feature - Added color and typography support to the event start date, end date and location blocks.
+- Feature - Added event categories and event meta to the WordPress REST API.
+- Tweak - The event blocks require WordPress 6.6 or higher.
+- Tweak - Tested up to WordPress 7.2.
+
 ## 1.3.0
 
 - Feature - Added schema.org data via Yoast SEO plugin integration.

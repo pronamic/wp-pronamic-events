@@ -2,10 +2,10 @@
 Contributors: pronamic, remcotolsma, kjtolsma
 Tags: pronamic, events, agenda
 Donate link: https://www.pronamic.eu/donate/?for=wp-plugin-pronamic-events&source=wp-plugin-readme-txt
-Requires at least: 3.0
+Requires at least: 6.6
 Requires PHP: 5.4
 Tested up to: 7.2
-Stable tag: 1.4.0
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -73,6 +73,15 @@ Upload the Pronamic Events folder to your wp-content/plugins folder.
 
 
 == Changelog ==
+
+= 1.5.0 =
+*	Fixed - Fixed PHP deprecation notices about the creation of dynamic properties.
+*	Fixed - Fixed PHP deprecation notice about implicitly nullable parameters.
+*	Fixed - Fixed event namespace in RSS feeds with multiple post types.
+*	Feature - Added color and typography support to the event start date, end date and location blocks.
+*	Feature - Added event categories and event meta to the WordPress REST API.
+*	Tweak - The event blocks require WordPress 6.6 or higher.
+*	Tweak - Tested up to WordPress 7.2.
 
 = 1.3.0 =
 *	Feature - Added schema.org data via Yoast SEO plugin integration.
