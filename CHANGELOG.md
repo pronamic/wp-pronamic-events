@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## 1.5.1
+
+- Fixed - Fixed PHP deprecation notices in the iCalendar export by updating the sabre/vobject library to version 4.6.
+- Tweak - Requires PHP 7.4 or higher.
+
 ## 1.5.0
 
 - Fixed - Fixed PHP deprecation notices about the creation of dynamic properties.
