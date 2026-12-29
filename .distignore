@@ -4,6 +4,8 @@
 
 .github/
 
+.php-cs-fixer.dist.php
+
 .distignore
 
 .editorconfig
@@ -30,6 +32,8 @@ phpunit.xml
 vendor/bin/
 
 vendor/sabre/uri/tests/
+
+vendor/sabre/xml/bin/
 
 vendor/sabre/vobject/bin/
 vendor/sabre/vobject/tests/

@@ -25,9 +25,11 @@
 		"wp-slug": "pronamic-events"
 	},
 	"require": {
+		"php": ">=7.4",
 		"xrstf/composer-php52": "1.*",
-		"sabre/vobject": "^3.4",
-		"sabre/uri": "^1"
+		"sabre/vobject": "^4.6",
+		"sabre/uri": "^2.3",
+		"sabre/xml": "^2.2"
 	},
 	"require-dev": {
 		"dealerdirect/phpcodesniffer-composer-installer": "^0.7",
