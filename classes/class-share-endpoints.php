@@ -91,6 +91,18 @@ class Pronamic_Events_ShareEndpoints {
 	}
 
 	/**
+	 * Get title as plain text.
+	 *
+	 * The `get_the_title()` function returns a title for use in HTML, with characters
+	 * like `&` encoded as HTML entities.
+	 *
+	 * @return string
+	 */
+	private function get_title() {
+		return html_entity_decode( get_the_title(), ENT_QUOTES, get_option( 'blog_charset' ) );
+	}
+
+	/**
 	 * Share Google Calendar.
 	 *
 	 * @see http://stackoverflow.com/questions/22757908/google-calendar-render-action-template-parameter-documentation
@@ -104,12 +116,15 @@ class Pronamic_Events_ShareEndpoints {
 		}
 
 		$url = add_query_arg(
-			array(
-				'action'   => 'TEMPLATE',
-				'text'     => get_the_title(),
-				'dates'    => '' . $start->format( 'Ymd\THis\Z' ) . '/' . $end->format( 'Ymd\THis\Z' ),
-				'details'  => get_the_content(),
-				'location' => pronamic_get_the_location(),
+			array_map(
+				'rawurlencode',
+				array(
+					'action'   => 'TEMPLATE',
+					'text'     => $this->get_title(),
+					'dates'    => '' . $start->format( 'Ymd\THis\Z' ) . '/' . $end->format( 'Ymd\THis\Z' ),
+					'details'  => get_the_content(),
+					'location' => pronamic_get_the_location(),
+				)
 			),
 			'https://www.google.com/calendar/render'
 		);
@@ -133,20 +148,23 @@ class Pronamic_Events_ShareEndpoints {
 		}
 
 		// @see http://stackoverflow.com/a/3856312
-		$seconds = $end->getTimestamp() - $end->getTimestamp();
+		$seconds = $end->getTimestamp() - $start->getTimestamp();
 		$hours   = floor( $seconds / 3600 );
 		$minutes = floor( ( $seconds - ( $hours * 3600 ) ) / 60 );
 
 		$url = add_query_arg(
-			array(
-				'v'      => '60',
-				'view'   => 'd',
-				'type'   => '20',
-				'title'  => get_the_title(),
-				'st'     => $start->format( 'Ymd\THis\Z' ),
-				'dur'    => '' . sprintf( '%02d', $hours ) . sprintf( '%02d', $minutes ),
-				'desc'   => get_the_content(),
-				'in_loc' => pronamic_get_the_location(),
+			array_map(
+				'rawurlencode',
+				array(
+					'v'      => '60',
+					'view'   => 'd',
+					'type'   => '20',
+					'title'  => $this->get_title(),
+					'st'     => $start->format( 'Ymd\THis\Z' ),
+					'dur'    => '' . sprintf( '%02d', $hours ) . sprintf( '%02d', $minutes ),
+					'desc'   => get_the_content(),
+					'in_loc' => pronamic_get_the_location(),
+				)
 			),
 			'http://calendar.yahoo.com/'
 		);
@@ -172,7 +190,7 @@ class Pronamic_Events_ShareEndpoints {
 		$vcalendar = new \Sabre\VObject\Component\VCalendar(
 			array(
 				'VEVENT' => array(
-					'SUMMARY'     => get_the_title(),
+					'SUMMARY'     => $this->get_title(),
 					'DTSTART'     => $start,
 					'DTEND'       => $end,
 					'DESCRIPTION' => get_the_content(),
