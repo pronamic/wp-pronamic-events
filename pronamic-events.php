@@ -4,7 +4,7 @@
  * Plugin URI: https://www.pronamic.eu/plugins/pronamic-events/
  * Description: This plugin add some basic Event functionality to WordPress.
  *
- * Version: 1.5.1
+ * Version: 1.5.2
  * Requires at least: 6.6
  * Requires PHP: 7.4
  *

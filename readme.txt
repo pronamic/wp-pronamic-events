@@ -5,7 +5,7 @@ Donate link: https://www.pronamic.eu/donate/?for=wp-plugin-pronamic-events&sourc
 Requires at least: 6.6
 Requires PHP: 7.4
 Tested up to: 7.2
-Stable tag: 1.5.1
+Stable tag: 1.5.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -73,6 +73,10 @@ Upload the Pronamic Events folder to your wp-content/plugins folder.
 
 
 == Changelog ==
+
+= 1.5.2 =
+*	Fixed - Fixed event duration in the Yahoo Calendar link.
+*	Fixed - Fixed special characters in event titles in the iCalendar export and the Google Calendar and Yahoo Calendar links.
 
 = 1.5.1 =
 *	Fixed - Fixed PHP deprecation notices in the iCalendar export by updating the sabre/vobject library to version 4.6.

@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## 1.5.2
+
+- Fixed - Fixed event duration in the Yahoo Calendar link.
+- Fixed - Fixed special characters in event titles in the iCalendar export and the Google Calendar and Yahoo Calendar links.
+
 ## 1.5.1
 
 - Fixed - Fixed PHP deprecation notices in the iCalendar export by updating the sabre/vobject library to version 4.6.
